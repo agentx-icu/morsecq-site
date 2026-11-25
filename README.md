@@ -1,5 +1,7 @@
 # morsecq-site
 
+Release download metadata is generated from `release-manifest.json`. Use `python3 tool/release_manifest.py sync`, then regenerate language pages; [release synchronization](RELEASE_SYNC.md) documents the automatic PR workflow and offline checks.
+
 Official website of [MorseCQ](https://github.com/agentx-icu/morsecq) — an account-free,
 offline Morse code trainer — served at
 **https://morsecq.agentx.icu**.

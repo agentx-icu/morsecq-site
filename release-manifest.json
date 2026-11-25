@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "repository": "agentx-icu/morsecq",
+  "tag": "v1.0.1",
+  "version": "1.0.1",
+  "release_url": "https://github.com/agentx-icu/morsecq/releases/tag/v1.0.1",
+  "published_at": "2026-10-11T02:00:38Z",
+  "draft": false,
+  "prerelease": false,
+  "assets": [
+    {
+      "name": "SHA256SUMS",
+      "url": "https://github.com/agentx-icu/morsecq/releases/download/v1.0.1/SHA256SUMS",
+      "size": 969,
+      "sha256": "6d13707c94ab3c0ba3c57416f6bcace9c6cfe81127820e7d5c36143ba210ab96",
+      "platform": null,
+      "signature_status": "not_verified"
+    },
+    {
+      "name": "morsecq-1.0.1-android.aab",
+      "url": "https://github.com/agentx-icu/morsecq/releases/download/v1.0.1/morsecq-1.0.1-android.aab",
+      "size": 55022343,
+      "sha256": "9bed985ce332cb164115b6d1b019d5faccc44d0ba3dc650e05cf47f071dee909",
+      "platform": "android",
+      "signature_status": "not_verified"
+    },
+    {
+      "name": "morsecq-1.0.1-android.apk",
+      "url": "https://github.com/agentx-icu/morsecq/releases/download/v1.0.1/morsecq-1.0.1-android.apk",
+      "size": 74406328,
+      "sha256": "4e3578ad825c4c32c6abe6091a458d86e4d5e9aba0b31fc6bec3119fc3bcced3",
+      "platform": "android",
+      "signature_status": "not_verified"
+    },
+    {
+      "name": "morsecq-1.0.1-ios-unsigned.ipa",
+      "url": "https://github.com/agentx-icu/morsecq/releases/download/v1.0.1/morsecq-1.0.1-ios-unsigned.ipa",
+      "size": 10542183,
+      "sha256": "c15dcdc553ad7e8de6d7abab1352cbb57134824ed78f629392947cf3300182a5",
+      "platform": "ios",
+      "signature_status": "unsigned"
+    },
+    {
+      "name": "morsecq-1.0.1-linux-x86_64.deb",
+      "url": "https://github.com/agentx-icu/morsecq/releases/download/v1.0.1/morsecq-1.0.1-linux-x86_64.deb",
+      "size": 15523722,
+      "sha256": "eecc7eceafe699bfa25350f57291bb0197fdbc7ab0d37360886944a109505521",
+      "platform": "linux",
+      "signature_status": "not_verified"
+    },
+    {
+      "name": "morsecq-1.0.1-linux-x86_64.rpm",
+      "url": "https://github.com/agentx-icu/morsecq/releases/download/v1.0.1/morsecq-1.0.1-linux-x86_64.rpm",
+      "size": 10208125,
+      "sha256": "56785ee857e5ae8af89246c541d3cbedff60040f8b916ebea6b9b210498d0232",
+      "platform": "linux",
+      "signature_status": "not_verified"
+    },
+    {
+      "name": "morsecq-1.0.1-linux-x86_64.tar.gz",
+      "url": "https://github.com/agentx-icu/morsecq/releases/download/v1.0.1/morsecq-1.0.1-linux-x86_64.tar.gz",
+      "size": 21910000,
+      "sha256": "67a32fde0513e8dded9389016d65efe24f1c83032484373991fee19643493269",
+      "platform": "linux",
+      "signature_status": "not_verified"
+    },
+    {
+      "name": "morsecq-1.0.1-macos-universal2.pkg",
+      "url": "https://github.com/agentx-icu/morsecq/releases/download/v1.0.1/morsecq-1.0.1-macos-universal2.pkg",
+      "size": 24537134,
+      "sha256": "672197a7321d6049c4a667e0148c235d441df74f6a76b3115fe68f159afd92b8",
+      "platform": "macos",
+      "signature_status": "not_verified"
+    },
+    {
+      "name": "morsecq-1.0.1-macos-universal2.zip",
+      "url": "https://github.com/agentx-icu/morsecq/releases/download/v1.0.1/morsecq-1.0.1-macos-universal2.zip",
+      "size": 24592829,
+      "sha256": "0d4b790d1001234798600f04dada2c5b17ae26f2a9f3dfb8e09a0c19b2a0bfe5",
+      "platform": "macos",
+      "signature_status": "not_verified"
+    },
+    {
+      "name": "morsecq-1.0.1-windows-x64.msi",
+      "url": "https://github.com/agentx-icu/morsecq/releases/download/v1.0.1/morsecq-1.0.1-windows-x64.msi",
+      "size": 15892480,
+      "sha256": "363d420c116d45cde06d292f71f7a7a30e8693ba237522d83205fb595d981f10",
+      "platform": "windows",
+      "signature_status": "not_verified"
+    },
+    {
+      "name": "morsecq-1.0.1-windows-x64.zip",
+      "url": "https://github.com/agentx-icu/morsecq/releases/download/v1.0.1/morsecq-1.0.1-windows-x64.zip",
+      "size": 15106430,
+      "sha256": "2b8f83f1ab36d4c245a104050d73bd5dd9680a32289ea8740df63fb5cee9b903",
+      "platform": "windows",
+      "signature_status": "not_verified"
+    }
+  ]
+}
