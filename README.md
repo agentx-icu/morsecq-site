@@ -28,7 +28,7 @@ bilingual source into the two pages. Morse chat is provided by DitMesh.
 | `assets/img/{en,zh}/` | MorseCQ 1.0.1 screenshots copied from `morsecq/doc/screenshots/{macos,ios}/<lang>/` (JPEG, phones scaled to 900 px). |
 | `CNAME` | Custom domain for GitHub Pages. |
 | `.github/workflows/pages.yml` | Runs `tool/build.py` and deploys `_site/` to GitHub Pages on every push to `master`. |
-| `.github/workflows/check.yml` | Checks the generated files and runs `tool/check_release.py` on pushes, pull requests and daily. |
+| `.github/workflows/check.yml` | Checks the generated files and runs `tool/check_release.py` on pushes, pull requests and weekly. |
 
 ## Downloads
 
@@ -49,7 +49,7 @@ the `#sums` block in `src/index.html` (`gh release view -R agentx-icu/morsecq
 update the `data-asset` / `data-file` attributes too. Then run
 `GITHUB_TOKEN=$(gh auth token) python3 tool/check_release.py`; it lists anything
 still out of date. Regenerate the site files before committing. The `check`
-workflow runs the same script every day.
+workflow runs the same script every Monday.
 
 ## Preview locally
 
