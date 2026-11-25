@@ -30,6 +30,28 @@ bilingual source into the two pages. Morse chat is provided by DitMesh.
 | `.github/workflows/pages.yml` | Runs `tool/build.py` and deploys `_site/` to GitHub Pages on every push to `master`. |
 | `.github/workflows/check.yml` | Checks the generated files and runs `tool/check_release.py` on pushes, pull requests and daily. |
 
+## Browser first lesson
+
+The “Try it” section now offers guided K/M examples and six listen-first questions,
+then an honest score, replay count and app continuation. The existing free text
+player remains below it. Both players require an explicit click and stop each other;
+page departure or an audio-context interruption cancels the lesson sound without
+crediting an incomplete listen. Answers live only in the current tab: no storage,
+telemetry or progress transfer to the app.
+
+Run the dependency-free state tests with `node --test test/first_lesson.test.js`.
+For actual Web Audio and keyboard/browser checks, provide an installed Playwright
+module and optionally a browser executable:
+
+```sh
+PLAYWRIGHT_MODULE=/path/to/playwright CHROME_PATH=/path/to/chrome \
+  node --test test/browser_first_lesson.js
+```
+
+The browser tests serve the site on a temporary local port, block the GitHub release
+API to exercise the static fallback and use isolated browser profiles. They do not
+install or modify the user's browser profile.
+
 ## Downloads
 
 The download cards in `src/index.html` are the fallback: they point at the

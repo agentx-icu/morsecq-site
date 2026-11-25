@@ -333,6 +333,7 @@
   }
 
   function play() {
+    document.dispatchEvent(new CustomEvent('morsecq-audio-start', { detail: 'demo' }));
     stop();
     var AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
@@ -394,5 +395,10 @@
   wpm.addEventListener('input', function () { document.getElementById('wpmV').textContent = wpm.value; });
   hz.addEventListener('input', function () { document.getElementById('hzV').textContent = hz.value; });
 
+  document.addEventListener('morsecq-audio-start', function (event) {
+    if (event.detail !== 'demo') stop();
+  });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); });
+  window.addEventListener('pagehide', stop);
   render();
 })();

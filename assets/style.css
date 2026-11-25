@@ -438,3 +438,28 @@ html[lang|="zh"] .hero h1 { font-size: clamp(2.1rem, 5vw, 3.2rem); word-break: k
   .rise { opacity: 1; transform: none; }
   .hero-art .frame { transform: none; }
 }
+
+/* First listening lesson: a finite local experience beside the free player. */
+.first-lesson { max-width: 760px; margin: 0 auto; padding: clamp(20px, 4vw, 36px); border: 1px solid var(--line-strong); border-radius: 20px; background: var(--surface); box-shadow: var(--shadow); }
+.lesson-topline { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 22px; font-size: .73rem; letter-spacing: .08em; color: var(--brand-text); }
+.first-lesson h3 { font-size: clamp(1.35rem, 3vw, 1.8rem); }
+.first-lesson p { color: var(--muted); }
+.lesson-examples, .lesson-answers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 20px 0; }
+.lesson-letter { min-width: 0; min-height: 76px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 12px; border: 1px solid var(--line-strong); border-radius: 12px; color: var(--text); background: var(--surface-2); font: inherit; cursor: pointer; }
+.lesson-letter b { font-family: var(--mono); font-size: 2rem; line-height: 1.25; }
+.lesson-letter span { font-size: .85rem; }
+.lesson-letter:hover:not(:disabled) { border-color: var(--brand); background: var(--brand-soft); }
+.first-lesson button:disabled { opacity: .5; cursor: default; }
+.lesson-progress { font-size: .85rem; }
+.lesson-answers { max-width: 280px; }
+.lesson-feedback { min-height: 3em; }
+.first-lesson .lesson-score { font-size: 1.3rem; font-weight: 600; color: var(--text); }
+.lesson-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.first-lesson .lesson-audio-status { min-height: 1.6em; margin: 18px 0 0; font-size: .9rem; color: var(--brand-text); }
+.first-lesson .lesson-local { margin: 18px 0 0; padding-top: 18px; border-top: 1px solid var(--line); font-size: .8rem; }
+.player-heading { max-width: 760px; margin: 36px auto 18px; }
+.player-heading p { color: var(--muted); }
+@media (max-width: 420px) {
+  .lesson-examples { grid-template-columns: minmax(0, 1fr); }
+  .lesson-actions > .btn { width: 100%; }
+}
