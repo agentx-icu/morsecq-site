@@ -81,9 +81,9 @@
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
             <span id="heroDlLabel"><span lang="en">Download MorseCQ</span><span lang="zh">下载 MorseCQ</span></span>
           </span>
-          <small id="heroDlSub" class="mono"><span lang="en">v1.0.1 · all platforms</span><span lang="zh">v1.0.1 · 全部平台</span></small>
+          <small id="heroDlSub" class="mono"><span lang="en"><span data-version>v1.0.1</span> · all platforms</span><span lang="zh"><span data-version>v1.0.1</span> · 全部平台</span></small>
         </a>
-        <a class="btn ghost" href="#try"><span lang="en">Hear it in your browser ↓</span><span lang="zh">在浏览器里听一听 ↓</span></a>
+        <a class="btn ghost" href="#try"><span lang="en">Try a 90-second lesson ↓</span><span lang="zh">试学 90 秒入门课 ↓</span></a>
       </div>
       <p class="hero-alt rise d5">
         <a href="#download"><span lang="en">All platforms &amp; packages</span><span lang="zh">全部平台与安装包</span></a> ·
@@ -303,7 +303,52 @@
   <div class="wrap">
     <div class="sec-head center">
       <p class="eyebrow mono"><span lang="en">03 — try it</span><span lang="zh">03 — 试一试</span></p>
-      <h2><span lang="en">Hear it right here</span><span lang="zh">在这里听一听</span></h2>
+      <h2><span lang="en">Your first two letters, by ear</span><span lang="zh">用耳朵学会最初两个字母</span></h2>
+      <p><span lang="en">Take about 90 seconds to meet K and M. No account, microphone or download needed.</span><span lang="zh">花约 90 秒认识 K 和 M。无需账号、麦克风或下载。</span></p>
+    </div>
+    <div class="first-lesson" id="firstLesson" aria-label="K and M listening lesson" data-label-zh="K 与 M 听辨入门课">
+      <div class="lesson-topline mono"><span lang="en">FIRST SOUNDS · K / M</span><span lang="zh">初识电码 · K / M</span><span lang="en">~90 SEC</span><span lang="zh">约 90 秒</span></div>
+      <div id="lessonIntro">
+        <h3><span lang="en">Two rhythms. A first small win.</span><span lang="zh">两个节奏，第一次小小的进步。</span></h3>
+        <p><span lang="en">First hear two examples, then identify six sounds. Use Tab to move between buttons and Enter or Space to activate them.</span><span lang="zh">先听两个示范，再辨认六个声音。可用 Tab 在按钮间移动，按 Enter 或空格操作。</span></p>
+        <button class="btn primary" id="lessonStart" type="button" hidden><span lang="en">Start listening lesson</span><span lang="zh">开始听辨入门课</span></button>
+        <noscript><p><span lang="en">This browser lesson needs JavaScript for sound. You can still download the offline app below.</span><span lang="zh">浏览器小课需要 JavaScript 播放声音，你仍可在下方下载离线应用。</span></p></noscript>
+      </div>
+      <div id="lessonExamples" hidden>
+        <h3 id="lessonExamplesTitle" tabindex="-1"><span lang="en">1. Meet the sounds</span><span lang="zh">1. 认识两个声音</span></h3>
+        <p><span lang="en">Listen for the whole rhythm. K is dah-dit-dah; M is dah-dah. Hear each example before continuing.</span><span lang="zh">听完整的节奏。K 是“嗒嘀嗒”，M 是“嗒嗒”。先分别听完两个示范。</span></p>
+        <div class="lesson-examples">
+          <button class="lesson-letter" id="lessonK" type="button"><b>K</b><span lang="en">Hear K · dah-dit-dah</span><span lang="zh">听 K · 嗒嘀嗒</span></button>
+          <button class="lesson-letter" id="lessonM" type="button"><b>M</b><span lang="en">Hear M · dah-dah</span><span lang="zh">听 M · 嗒嗒</span></button>
+        </div>
+        <button class="btn primary" id="lessonBeginQuiz" type="button" disabled><span lang="en">Try six sounds</span><span lang="zh">试试六个声音</span></button>
+      </div>
+      <div id="lessonQuiz" hidden>
+        <h3 id="lessonQuizTitle" tabindex="-1"><span lang="en">2. Hear it, then choose</span><span lang="zh">2. 先听，再选择</span></h3>
+        <p class="mono lesson-progress" id="lessonProgress"></p>
+        <button class="btn primary" id="lessonPrompt" type="button"><span lang="en">Play sound / replay</span><span lang="zh">播放 / 重听声音</span></button>
+        <div class="lesson-answers" role="group" aria-label="Which letter did you hear?" data-label-zh="你听到了哪个字母？">
+          <button class="lesson-letter" id="lessonAnswerK" type="button" disabled><b>K</b></button>
+          <button class="lesson-letter" id="lessonAnswerM" type="button" disabled><b>M</b></button>
+        </div>
+        <p class="lesson-feedback" id="lessonFeedback" role="status"></p>
+        <button class="btn ghost" id="lessonNext" type="button" disabled><span lang="en">Next sound</span><span lang="zh">下一个声音</span></button>
+      </div>
+      <div id="lessonResult" hidden>
+        <h3 id="lessonResultTitle" tabindex="-1"><span lang="en">3. Your first practice is complete</span><span lang="zh">3. 你完成了第一次练习</span></h3>
+        <p class="lesson-score" id="lessonScore"></p>
+        <p id="lessonReplays"></p>
+        <p><span lang="en">Six sounds are a beginning, not a course pass. In MorseCQ, continue with the first K/M lesson, guided practice and an independent challenge when ready.</span><span lang="zh">六道题是一个开始，不代表课程合格。可在 MorseCQ 中继续 K/M 第一课和引导练习，准备好后再挑战独立抄收。</span></p>
+        <div class="lesson-actions">
+          <a class="btn primary" href="#download"><span lang="en">Continue learning in MorseCQ</span><span lang="zh">在 MorseCQ 中继续学习</span></a>
+          <button class="btn ghost" id="lessonRestart" type="button"><span lang="en">Practise again</span><span lang="zh">再练一次</span></button>
+        </div>
+      </div>
+      <p class="lesson-audio-status" id="lessonAudioStatus" role="status"></p>
+      <p class="lesson-local"><span lang="en">Sound starts only when you press Play. This lesson stays in this tab; it sends and saves no answers and does not transfer progress to the app.</span><span lang="zh">点击播放才会发声。小课仅在当前页面运行，不发送或保存答案，也不会将进度转入应用。</span></p>
+    </div>
+    <div class="player-heading">
+      <h3><span lang="en">Or hear your own message</span><span lang="zh">也可以听听自己的文字</span></h3>
       <p><span lang="en">Type something and hear it the way MorseCQ plays a prompt.</span><span lang="zh">输入一段文字，听听 MorseCQ 播放题目时的样子。</span></p>
     </div>
     <div class="demo">
@@ -610,7 +655,7 @@ eecc7eceafe699bfa25350f57291bb0197fdbc7ab0d37360886944a109505521  morsecq-1.0.1-
       </details>
       <details>
         <summary><span lang="en">Why does my system warn me when I install it?</span><span lang="zh">为什么安装时系统会弹出警告？</span></summary>
-        <p><span lang="en">The 1.0.1 builds are not code-signed or notarized yet. The <a href="#install">install guide</a> shows how to confirm on each platform. You can check any download against <a data-sums-link href="https://github.com/agentx-icu/morsecq/releases/download/v1.0.1/SHA256SUMS">SHA256SUMS</a>.</span><span lang="zh">1.0.1 安装包尚未代码签名或公证。<a href="#install">安装指南</a>说明了各平台如何确认。可用 <a data-sums-link href="https://github.com/agentx-icu/morsecq/releases/download/v1.0.1/SHA256SUMS">SHA256SUMS</a> 校验任何下载文件。</span></p>
+        <p><span lang="en">Download hashes check file integrity; they do not prove publisher signing or notarization. Check the release notes for the exact package’s distribution status. The <a href="#install">install guide</a> shows how to confirm on each platform. You can check any download against <a data-sums-link href="https://github.com/agentx-icu/morsecq/releases/download/v1.0.1/SHA256SUMS">SHA256SUMS</a>.</span><span lang="zh">下载校验和用于检查文件完整性，不能证明发布者签名或公证。请查看发行说明中对应安装包的实际分发状态。<a href="#install">安装指南</a>说明了各平台如何确认。可用 <a data-sums-link href="https://github.com/agentx-icu/morsecq/releases/download/v1.0.1/SHA256SUMS">SHA256SUMS</a> 校验任何下载文件。</span></p>
       </details>
       <details>
         <summary><span lang="en">Which languages does the app speak?</span><span lang="zh">应用支持哪些语言？</span></summary>
@@ -676,5 +721,6 @@ eecc7eceafe699bfa25350f57291bb0197fdbc7ab0d37360886944a109505521  morsecq-1.0.1-
 
 <div class="toast" role="status" aria-live="polite"></div>
 <script src="assets/main.js" defer></script>
+<script src="assets/first-lesson.js" defer></script>
 </body>
 </html>

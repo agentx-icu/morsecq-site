@@ -28,3 +28,9 @@ jobs:
       - run: python3 tool/check_release.py
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Release manifest and offline fallback
+        run: |
+          python3 -m unittest discover -s tool -p 'test_release*.py'
+          python3 tool/release_manifest.py check --input release-manifest.json
+      - name: Interactive demo behavior
+        run: node --test test/*.test.js

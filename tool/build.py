@@ -301,7 +301,7 @@ def main():
         if out.exists():
             shutil.rmtree(out)
         shutil.copytree(ROOT / 'assets', out / 'assets')
-        for f in ('CNAME', '.nojekyll'):
+        for f in ('CNAME', '.nojekyll', 'release-manifest.json'):
             shutil.copy(ROOT / f, out / f)
     for name, content in files.items():
         path = out / name

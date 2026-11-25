@@ -100,9 +100,9 @@
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
             <span id="heroDlLabel"><span>Download MorseCQ</span></span>
           </span>
-          <small id="heroDlSub" class="mono"><span>v1.0.1 · all platforms</span></small>
+          <small id="heroDlSub" class="mono"><span><span data-version>v1.0.1</span> · all platforms</span></small>
         </a>
-        <a class="btn ghost" href="#try"><span>Hear it in your browser ↓</span></a>
+        <a class="btn ghost" href="#try"><span>Try a 90-second lesson ↓</span></a>
       </div>
       <p class="hero-alt rise d5">
         <a href="#download"><span>All platforms &amp; packages</span></a> ·
@@ -322,7 +322,52 @@
   <div class="wrap">
     <div class="sec-head center">
       <p class="eyebrow mono"><span>03 — try it</span></p>
-      <h2><span>Hear it right here</span></h2>
+      <h2><span>Your first two letters, by ear</span></h2>
+      <p><span>Take about 90 seconds to meet K and M. No account, microphone or download needed.</span></p>
+    </div>
+    <div class="first-lesson" id="firstLesson" aria-label="K and M listening lesson">
+      <div class="lesson-topline mono"><span>FIRST SOUNDS · K / M</span><span>~90 SEC</span></div>
+      <div id="lessonIntro">
+        <h3><span>Two rhythms. A first small win.</span></h3>
+        <p><span>First hear two examples, then identify six sounds. Use Tab to move between buttons and Enter or Space to activate them.</span></p>
+        <button class="btn primary" id="lessonStart" type="button" hidden><span>Start listening lesson</span></button>
+        <noscript><p><span>This browser lesson needs JavaScript for sound. You can still download the offline app below.</span></p></noscript>
+      </div>
+      <div id="lessonExamples" hidden>
+        <h3 id="lessonExamplesTitle" tabindex="-1"><span>1. Meet the sounds</span></h3>
+        <p><span>Listen for the whole rhythm. K is dah-dit-dah; M is dah-dah. Hear each example before continuing.</span></p>
+        <div class="lesson-examples">
+          <button class="lesson-letter" id="lessonK" type="button"><b>K</b><span>Hear K · dah-dit-dah</span></button>
+          <button class="lesson-letter" id="lessonM" type="button"><b>M</b><span>Hear M · dah-dah</span></button>
+        </div>
+        <button class="btn primary" id="lessonBeginQuiz" type="button" disabled><span>Try six sounds</span></button>
+      </div>
+      <div id="lessonQuiz" hidden>
+        <h3 id="lessonQuizTitle" tabindex="-1"><span>2. Hear it, then choose</span></h3>
+        <p class="mono lesson-progress" id="lessonProgress"></p>
+        <button class="btn primary" id="lessonPrompt" type="button"><span>Play sound / replay</span></button>
+        <div class="lesson-answers" role="group" aria-label="Which letter did you hear?">
+          <button class="lesson-letter" id="lessonAnswerK" type="button" disabled><b>K</b></button>
+          <button class="lesson-letter" id="lessonAnswerM" type="button" disabled><b>M</b></button>
+        </div>
+        <p class="lesson-feedback" id="lessonFeedback" role="status"></p>
+        <button class="btn ghost" id="lessonNext" type="button" disabled><span>Next sound</span></button>
+      </div>
+      <div id="lessonResult" hidden>
+        <h3 id="lessonResultTitle" tabindex="-1"><span>3. Your first practice is complete</span></h3>
+        <p class="lesson-score" id="lessonScore"></p>
+        <p id="lessonReplays"></p>
+        <p><span>Six sounds are a beginning, not a course pass. In MorseCQ, continue with the first K/M lesson, guided practice and an independent challenge when ready.</span></p>
+        <div class="lesson-actions">
+          <a class="btn primary" href="#download"><span>Continue learning in MorseCQ</span></a>
+          <button class="btn ghost" id="lessonRestart" type="button"><span>Practise again</span></button>
+        </div>
+      </div>
+      <p class="lesson-audio-status" id="lessonAudioStatus" role="status"></p>
+      <p class="lesson-local"><span>Sound starts only when you press Play. This lesson stays in this tab; it sends and saves no answers and does not transfer progress to the app.</span></p>
+    </div>
+    <div class="player-heading">
+      <h3><span>Or hear your own message</span></h3>
       <p><span>Type something and hear it the way MorseCQ plays a prompt.</span></p>
     </div>
     <div class="demo">
@@ -629,7 +674,7 @@ eecc7eceafe699bfa25350f57291bb0197fdbc7ab0d37360886944a109505521  morsecq-1.0.1-
       </details>
       <details>
         <summary><span>Why does my system warn me when I install it?</span></summary>
-        <p><span>The 1.0.1 builds are not code-signed or notarized yet. The <a href="#install">install guide</a> shows how to confirm on each platform. You can check any download against <a data-sums-link href="https://github.com/agentx-icu/morsecq/releases/download/v1.0.1/SHA256SUMS">SHA256SUMS</a>.</span></p>
+        <p><span>Download hashes check file integrity; they do not prove publisher signing or notarization. Check the release notes for the exact package’s distribution status. The <a href="#install">install guide</a> shows how to confirm on each platform. You can check any download against <a data-sums-link href="https://github.com/agentx-icu/morsecq/releases/download/v1.0.1/SHA256SUMS">SHA256SUMS</a>.</span></p>
       </details>
       <details>
         <summary><span>Which languages does the app speak?</span></summary>
@@ -695,5 +740,6 @@ eecc7eceafe699bfa25350f57291bb0197fdbc7ab0d37360886944a109505521  morsecq-1.0.1-
 
 <div class="toast" role="status" aria-live="polite"></div>
 <script src="../assets/main.js" defer></script>
+<script src="../assets/first-lesson.js" defer></script>
 </body>
 </html>

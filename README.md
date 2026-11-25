@@ -1,5 +1,7 @@
 # morsecq-site
 
+Release download metadata is generated from `release-manifest.json`. Use `python3 tool/release_manifest.py sync`, then regenerate language pages; [release synchronization](RELEASE_SYNC.md) documents the automatic PR workflow and offline checks.
+
 Official website of [MorseCQ](https://github.com/agentx-icu/morsecq) — an account-free,
 offline Morse code trainer — served at
 **https://morsecq.agentx.icu**.
@@ -30,6 +32,28 @@ bilingual source into the two pages. Morse chat is provided by DitMesh.
 | `.github/workflows/pages.yml` | Runs `tool/build.py` and deploys `_site/` to GitHub Pages on every push to `master`. |
 | `.github/workflows/check.yml` | Checks the generated files and runs `tool/check_release.py` on pushes, pull requests and weekly. |
 
+## Browser first lesson
+
+The “Try it” section now offers guided K/M examples and six listen-first questions,
+then an honest score, replay count and app continuation. The existing free text
+player remains below it. Both players require an explicit click and stop each other;
+page departure or an audio-context interruption cancels the lesson sound without
+crediting an incomplete listen. Answers live only in the current tab: no storage,
+telemetry or progress transfer to the app.
+
+Run the dependency-free state tests with `node --test test/first_lesson.test.js`.
+For actual Web Audio and keyboard/browser checks, provide an installed Playwright
+module and optionally a browser executable:
+
+```sh
+PLAYWRIGHT_MODULE=/path/to/playwright CHROME_PATH=/path/to/chrome \
+  node --test test/browser_first_lesson.js
+```
+
+The browser tests serve the site on a temporary local port, block the GitHub release
+API to exercise the static fallback and use isolated browser profiles. They do not
+install or modify the user's browser profile.
+
 ## Downloads
 
 The download cards in `src/index.html` are the fallback: they point at the
@@ -43,13 +67,7 @@ links, file names, sizes, the install-guide commands and the checksum list
 (from each asset's `digest`). The hero button links straight to the package for
 the visitor's OS.
 
-After each MorseCQ release, update the hard-coded `1.0.1` links, sizes, date and
-the `#sums` block in `src/index.html` (`gh release view -R agentx-icu/morsecq
---json assets` has all of them). When a release changes its asset naming,
-update the `data-asset` / `data-file` attributes too. Then run
-`GITHUB_TOKEN=$(gh auth token) python3 tool/check_release.py`; it lists anything
-still out of date. Regenerate the site files before committing. The `check`
-workflow runs the same script every Monday.
+After a published stable release, run `python3 tool/release_manifest.py sync` and regenerate the language pages, or use the automatic release-sync PR. The validated inventory updates links, filenames, sizes, dates, checksums and fallbacks together. If asset naming changes, review the `data-asset` / `data-file` attributes. See [release synchronization](RELEASE_SYNC.md). The existing weekly `check_release.py` check still detects drift.
 
 ## Preview locally
 
