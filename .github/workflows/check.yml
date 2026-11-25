@@ -1,21 +1,26 @@
 name: check
 
 # Checks the generated pages and the static release fallback against the latest
-# MorseCQ release. The daily run catches a release the page has not caught up with.
+# MorseCQ release. The weekly run catches a release the page has not caught up with.
 on:
   push:
     branches: [master]
   pull_request:
   schedule:
-    - cron: '17 3 * * *'
+    - cron: '17 3 * * 1'
   workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - name: Generated site files are up to date

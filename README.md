@@ -30,7 +30,7 @@ bilingual source into the two pages. Morse chat is provided by DitMesh.
 | `assets/img/{en,zh}/` | MorseCQ 1.0.1 screenshots copied from `morsecq/doc/screenshots/{macos,ios}/<lang>/` (JPEG, phones scaled to 900 px). |
 | `CNAME` | Custom domain for GitHub Pages. |
 | `.github/workflows/pages.yml` | Runs `tool/build.py` and deploys `_site/` to GitHub Pages on every push to `master`. |
-| `.github/workflows/check.yml` | Checks the generated files and runs `tool/check_release.py` on pushes, pull requests and daily. |
+| `.github/workflows/check.yml` | Checks the generated files and runs `tool/check_release.py` on pushes, pull requests and weekly. |
 
 ## Browser first lesson
 
@@ -67,7 +67,7 @@ links, file names, sizes, the install-guide commands and the checksum list
 (from each asset's `digest`). The hero button links straight to the package for
 the visitor's OS.
 
-After a published stable release, run `python3 tool/release_manifest.py sync` and regenerate the language pages, or use the automatic release-sync PR. The validated inventory updates links, filenames, sizes, dates, checksums and fallbacks together. If asset naming changes, review the `data-asset` / `data-file` attributes. See [release synchronization](RELEASE_SYNC.md). The existing daily `check_release.py` check still detects drift.
+After a published stable release, run `python3 tool/release_manifest.py sync` and regenerate the language pages, or use the automatic release-sync PR. The validated inventory updates links, filenames, sizes, dates, checksums and fallbacks together. If asset naming changes, review the `data-asset` / `data-file` attributes. See [release synchronization](RELEASE_SYNC.md). The existing weekly `check_release.py` check still detects drift.
 
 ## Preview locally
 
