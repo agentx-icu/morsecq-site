@@ -27,7 +27,7 @@ bilingual source into the two pages. Morse chat is provided by DitMesh.
 | `tool/og.html` | Template for the 1200×630 social preview images `assets/img/{en,zh}/og.jpg`. |
 | `assets/style.css` | Styles, light and dark (follows the system). |
 | `assets/main.js` | The phone menu, the full-size screenshot viewer, OS detection (hero download button, "your device" card, install-guide tab), live release lookup, the in-browser Morse player, tabs, copy buttons on install commands, and remembering the language picked with the switch. |
-| `assets/img/{en,zh}/` | MorseCQ 1.0.1 screenshots copied from `morsecq/doc/screenshots/{macos,ios}/<lang>/` (JPEG, phones scaled to 900 px). |
+| `assets/img/{en,zh}/` | MorseCQ screenshots copied from `morsecq/doc/screenshots/{macos,ios}/<lang>/` (JPEG, phones scaled to 900 px). |
 | `CNAME` | Custom domain for GitHub Pages. |
 | `.github/workflows/pages.yml` | Runs `tool/build.py` and deploys `_site/` to GitHub Pages on every push to `master`. |
 | `.github/workflows/check.yml` | Checks the generated files and runs `tool/check_release.py` on pushes, pull requests and weekly. |
@@ -81,8 +81,13 @@ and commit the updated generated files. Edit the template for content changes.
 
 ## Refreshing screenshots
 
-From the MorseCQ release that the page describes (macOS for desktop frames,
-iPhone for phone frames; run on a Mac for `sips`):
+The gallery uses MorseCQ 1.1.0+3 development captures from December 4, 2026.
+The download section uses the stable release from the release inventory. When
+refreshing the images, update the gallery caption with the capture version and
+date. [Capture source](https://github.com/agentx-icu/morsecq/commit/381a092a7890f11f5f0368ac00dead414a5fea08)
+
+Use macOS images for desktop frames and iPhone images for phone frames. Run the
+conversion on a Mac for `sips`.
 
 ```bash
 S=../morsecq/doc/screenshots
@@ -96,8 +101,8 @@ for l in en zh; do
 done
 ```
 
-Desktop frames are 1280×645 and phone frames 414×900; if that changes, update
-the `width` / `height` attributes in `src/index.html`.
+Desktop images are 1280 × 800 and phone images 414 × 900. If either size changes,
+update the `width` and `height` attributes in `src/index.html`.
 
 ## Social preview
 
